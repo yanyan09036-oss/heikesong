@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>奇妙妙屋</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <main class="game-shell" aria-label="旧物星航器">
+      <section class="home-page" id="homePage" aria-label="关卡选择">
+        <img
+          class="home-bg"
+          src="{{ url_for('static', filename='images/home_bg.webp') }}"
+          alt=""
+          aria-hidden="true"
+        >
+        <div class="home-ui">
+          <header class="home-header">
+            <h1>奇妙妙屋</h1>
+          </header>
+
+          <div class="level-cards" id="levelCards" aria-label="关卡列表"></div>
+
+          <div class="home-actions">
+            <button class="home-tool-button" id="settingsButton" type="button" aria-label="设置">设置</button>
+            <button class="home-tool-button" id="musicButton" type="button" aria-label="音乐" aria-pressed="false">音乐</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="level-view" id="levelView" hidden>
+        <header class="top-bar">
+          <button class="round-button" id="backButton" type="button" aria-label="返回首页">‹</button>
+          <div class="level-title">旧物星航器</div>
+          <div class="top-actions">
+            <button class="level-music-button" id="levelMusicButton" type="button" aria-pressed="true">音乐开</button>
+            <button class="round-button" id="resetButton" type="button" aria-label="重置">↻</button>
+          </div>
+        </header>
+
+        <div class="story-panel" id="storyPanel" aria-live="polite">
+          <p id="storyText">旧玩具工作室里，散落着一批被遗忘的旧物。把它们找回来，重新组装成一台准备飞向月球的旧物星航器吧。</p>
+          <p class="stage-hint" id="stageHint">找回星航器的旧物零件。</p>
+        </div>
+
+        <section class="stage search-stage is-active" id="searchStage" aria-label="找物阶段">
+        <div class="scene" id="scene">
+          <img
+            class="scene-bg scene-bg-empty"
+            src="{{ url_for('asset', filename=scene_empty_image) }}"
+            alt="旧玩具工作室场景"
+          >
+
+          <div class="intro-layer" id="introLayer" aria-label="关卡入场动画">
+            {% for item in items %}
+              <img
+                class="intro-scatter-piece"
+                src="{{ url_for('static', filename=item.image) }}"
+                alt=""
+                style="--target-x: {{ item.x }}%; --target-y: {{ item.y }}%;"
+              >
+            {% endfor %}
+            <div class="intro-workbench-glow" aria-hidden="true"></div>
+            <div class="intro-start-panel">
+              <p>旧玩具工作室里，散落着一批被遗忘的旧物。把它们找回来，重新组装成一台准备飞向月球的旧物星航器吧。</p>
+              <button class="start-button" id="startButton" type="button">开始寻找</button>
+            </div>
+          </div>
+
+          {% for item in items %}
+            <button
+              class="scene-hotspot"
+              type="button"
+              data-id="{{ item.id }}"
+              data-name="{{ item.name }}"
+              data-image="{{ url_for('static', filename=item.image) }}"
+              style="left: {{ item.x }}%; top: {{ item.y }}%; width: {{ item.w }}%;"
+              aria-label="找到{{ item.name }}"
+            >
+              <img src="{{ url_for('static', filename=item.image) }}" alt="">
+            </button>
+          {% endfor %}
+        </div>
+
+        <aside class="search-hud" aria-label="物品栏和收集箱">
+          <div class="inventory-label">物品栏</div>
+          <div class="target-strip" id="targetStrip">
+            {% for item in items %}
+              <div class="target" data-id="{{ item.id }}">
+                <span class="target-ring">
+                  <img src="{{ url_for('static', filename=item.image) }}" alt="">
+                </span>
+                <span class="target-state">待找</span>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="collection-box" id="collectionBox">
+            <div class="box-title">收集箱</div>
+            <div class="collected-items" id="collectedItems" aria-live="polite"></div>
+          </div>
+        </aside>
+        </section>
+
+        <section class="stage transition-stage" id="transitionStage" aria-label="过渡阶段">
+        <div class="transition-card">
+          <div class="transition-workbench" aria-hidden="true"></div>
+          <p>零件集齐，送到工作台！</p>
+        </div>
+        </section>
+
+        <section class="stage puzzle-stage" id="puzzleStage" aria-label="拼接阶段">
+        <div class="puzzle-board" id="puzzleBoard">
+          <img
+            class="puzzle-bg"
+            src="{{ url_for('puting_asset', filename=puzzle_background_image) }}"
+            alt=""
+          >
+          <div class="collage-area" id="collageArea" aria-label="旧物星航器拼贴区域">
+            <div class="assembled-ship" id="assembledShip"></div>
+            <div class="completion-stars" aria-hidden="true">
+              {% for i in range(6) %}
+                <span style="--i: {{ i }};"></span>
+              {% endfor %}
+            </div>
+          </div>
+          <button class="finish-button" id="finishButton" type="button" hidden>完成组装</button>
+        </div>
+
+        <section class="result-page" id="finalCards" aria-label="旧物星航器成果页" hidden>
+          <header class="result-header">
+            <h2>旧物星航器出发成功！</h2>
+            <p>点击卡片查看全屏画面，方便截图。</p>
+          </header>
+          <div class="result-card-grid">
+            <button class="result-card" type="button" data-result-type="workshop" aria-label="查看工作间完成全屏画面">
+              <span class="result-card-preview" id="workshopCardPreview"></span>
+              <span class="result-card-title">工作间完成</span>
+            </button>
+            <button class="result-card" type="button" data-result-type="space" aria-label="查看飞向太空全屏画面">
+              <span class="result-card-preview is-space" id="spaceCardPreview"></span>
+              <span class="result-card-title">飞向太空</span>
+            </button>
+          </div>
+          <div class="result-actions">
+            <button class="final-button" id="replayButton" type="button">再玩一次</button>
+          </div>
+        </section>
+
+        <section class="fullscreen-result" id="fullscreenResult" aria-label="成果全屏查看" hidden>
+          <button class="fullscreen-back" id="fullscreenBackButton" type="button">返回成果页</button>
+          <p class="fullscreen-title" id="fullscreenTitle">工作间完成</p>
+          <div class="fullscreen-scene" id="fullscreenScene"></div>
+        </section>
+
+        <div class="piece-controls is-hidden" id="pieceControls" aria-label="拼贴零件调整工具">
+          <button class="piece-control-button" type="button" data-action="scale-up" aria-label="放大">放大</button>
+          <button class="piece-control-button" type="button" data-action="scale-down" aria-label="缩小">缩小</button>
+          <button class="piece-control-button" type="button" data-action="rotate-left" aria-label="左旋">左旋</button>
+          <button class="piece-control-button" type="button" data-action="rotate-right" aria-label="右旋">右旋</button>
+          <button class="piece-control-button is-danger" type="button" data-action="delete" aria-label="删除并放回物品栏">放回</button>
+        </div>
+
+        <div class="piece-tray" id="pieceTray">
+          {% for item in items %}
+            <button
+              class="puzzle-piece"
+              type="button"
+              data-id="{{ item.id }}"
+              data-name="{{ item.name }}"
+              data-image="{{ url_for('puting_asset', filename=item.assemble_image) }}"
+              data-piece-width="{{ item.piece_w }}"
+              style="--tray-i: {{ loop.index0 }};"
+              draggable="false"
+              aria-label="摆放{{ item.name }}"
+            >
+              <img src="{{ url_for('puting_asset', filename=item.assemble_image) }}" alt="">
+              <span class="piece-used-mark">✓</span>
+            </button>
+          {% endfor %}
+        </div>
+        </section>
+      </div>
+
+      <div class="settings-overlay" id="settingsOverlay" hidden>
+        <section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+          <h2 id="settingsTitle">设置</h2>
+          <div class="settings-row">
+            <span>全局声音：<b id="musicSettingState">开</b></span>
+            <button class="settings-button" id="settingsMusicButton" type="button">切换</button>
+          </div>
+          <div class="settings-row">
+            <span>音效：<b id="sfxSettingState">开</b></span>
+            <button class="settings-button" id="settingsSfxButton" type="button">切换</button>
+          </div>
+          <button class="settings-button is-danger" id="resetProgressButton" type="button">重置进度</button>
+          <div class="confirm-box" id="resetConfirmBox" hidden>
+            <p>确定要重置关卡进度吗？</p>
+            <div class="confirm-actions">
+              <button class="settings-button is-danger" id="confirmResetButton" type="button">确定</button>
+              <button class="settings-button" id="cancelResetButton" type="button">取消</button>
+            </div>
+          </div>
+          <button class="settings-button" id="closeSettingsButton" type="button">关闭</button>
+        </section>
+      </div>
+      <p class="toast" id="toast" aria-live="polite"></p>
+    </main>
+
+    <script>
+      window.GAME_AUDIO = {
+        bgm: {
+          intro: "{{ url_for('music_asset', filename='bgm_menu.mp3') }}",
+          finding: "{{ url_for('music_asset', filename='bgm_find.mp3') }}",
+          assembling: "{{ url_for('music_asset', filename='bgm_assemble.mp3') }}"
+        },
+        sfx: {
+          start: "{{ url_for('music_asset', filename='click.mp3') }}",
+          found: "{{ url_for('music_asset', filename='found.mp3') }}",
+          collect: "{{ url_for('music_asset', filename='collect.mp3') }}",
+          transition: "{{ url_for('music_asset', filename='transition.mp3') }}",
+          place: "{{ url_for('music_asset', filename='place.mp3') }}",
+          adjust: "{{ url_for('music_asset', filename='snap.mp3') }}",
+          complete: "{{ url_for('music_asset', filename='complete.mp3') }}"
+          ,click: "{{ url_for('music_asset', filename='click.mp3') }}"
+          ,locked: "{{ url_for('music_asset', filename='ui_hint.mp3') }}"
+          ,toggle: "{{ url_for('music_asset', filename='click.mp3') }}"
+        }
+      };
+      window.HOME_ASSETS = {
+        level1Preview: "{{ url_for('root_asset', filename='57bbdcde04efa743acc933b825922f62.png') }}",
+        level2Preview: "{{ url_for('root_asset', filename='21601c9428f10e4057f40be5a03f8a4b.png') }}",
+        level3Preview: "{{ url_for('static', filename='images/level3_preview.png') }}"
+      };
+    </script>
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+  </body>
+</html>

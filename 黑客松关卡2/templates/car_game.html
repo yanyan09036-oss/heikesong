@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>水彩公路 · 开车小游戏</title>
+  <link rel="stylesheet" href="/level2-car-static/style.css" />
+</head>
+<body>
+  <div id="game-wrap">
+    <!-- 游戏画布：道路、场景、玩家小车（第三人称） -->
+    <canvas id="road"></canvas>
+
+    <!-- 衔接提示条：来自找物游戏 -->
+    <div id="connector-banner">感谢你为 Peter 找到了小车，他想和你一起去兜风~</div>
+
+    <!-- 返回找物（取消游戏） -->
+    <a id="back-btn" href="/level2" aria-label="返回找物游戏">✕ 返回找物</a>
+    <a id="home-btn" href="/" aria-label="返回主项目首页">返回首页</a>
+
+    <!-- 抬头显示 HUD -->
+    <div id="hud">
+      <div class="hud-item">
+        <span class="hud-label">里程</span>
+        <span id="distance" class="hud-value">0</span><span class="hud-unit">m</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">时速</span>
+        <span id="speed" class="hud-value">0</span><span class="hud-unit">km/h</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">得分</span>
+        <span id="score" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">金币</span>
+        <span id="coins" class="hud-value">0</span><span class="hud-unit">枚</span>
+      </div>
+    </div>
+
+    <!-- 生命/碰撞提示 -->
+    <div id="lives"></div>
+
+    <!-- 开始界面 -->
+    <div id="start-screen" class="overlay">
+      <div class="paper-card">
+        <h1>水彩公路</h1>
+        <p class="subtitle">第三人称 · 手绘风格开车</p>
+        <div class="howto">
+          <p>方向 <b>← →</b> 或 <b>A / D</b> 转向</p>
+          <p>油门 <b>↑ / W</b>　刹车 <b>↓ / S</b></p>
+          <p>躲开前方的车，撞上就结束；吃金币加分</p>
+          <p class="mobile-hint">手机：左右两侧点按转向，长按右侧加速</p>
+        </div>
+        <button id="start-btn" class="paper-btn">开始驾驶</button>
+        <div id="board-preview" class="board-preview"></div>
+      </div>
+    </div>
+
+    <!-- 结束界面 -->
+    <div id="over-screen" class="overlay hidden">
+      <div class="paper-card">
+        <h1 id="over-title">游戏结束</h1>
+        <p class="over-reason" id="over-reason"></p>
+        <p class="final-line">里程 <span id="final-distance">0</span> m · 得分 <span id="final-score">0</span></p>
+        <p class="final-line">金币 <span id="final-coins">0</span> 枚</p>
+        <div class="name-row">
+          <input id="name-input" maxlength="12" placeholder="留个名字" />
+          <button id="save-btn" class="paper-btn small">上榜</button>
+        </div>
+        <div id="leaderboard" class="leaderboard"></div>
+        <div class="over-actions">
+          <button id="restart-btn" class="paper-btn">再玩一次</button>
+          <a id="cancel-btn" class="paper-btn ghost" href="/level2">返回花园</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 移动端触控区 -->
+    <div id="touch-left" class="touch-zone"></div>
+    <div id="touch-right" class="touch-zone"></div>
+  </div>
+
+  <script src="/level2-static/audio.js?v=3"></script>
+  <script src="/level2-car-static/game.js?v=3"></script>
+</body>
+</html>

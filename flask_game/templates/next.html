@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>通关后的游戏机</title>
+    <link rel="stylesheet" href="{{ url_for('level1_static', filename='css/style.css') }}">
+  </head>
+  <body class="next-page">
+    <a class="level1-home-link" href="/" aria-label="返回主项目首页">返回首页</a>
+    <button class="level1-music-toggle" id="level1MusicToggle" type="button" aria-pressed="true">音乐开</button>
+    <main class="next-console-stage" aria-label="通关后的游戏机界面">
+      <h1 class="next-clear-title">你已通关，继续玩音游?</h1>
+
+      <section class="next-console" aria-label="横向游戏机">
+        <img class="next-console-art" src="{{ url_for('level1_static', filename='images/console.png') }}" alt="横向游戏机">
+        <div class="next-console-screen" aria-label="游戏机屏幕四个区域">
+          <button
+            class="screen-zone zone-tl"
+            type="button"
+            data-zone="Suki"
+            data-url="{{ suki_url }}"
+            style="--zone-image: url('{{ url_for('level1_bgm1', filename='pic1.png') }}');">
+            Suki
+          </button>
+          <button
+            class="screen-zone zone-tr"
+            type="button"
+            data-zone="MAGENTA POTION"
+            data-url="{{ magenta_potion_url }}"
+            style="--zone-image: url('{{ url_for('level1_bgm2', filename='pic.png') }}');">
+            MAGENTA POTION
+          </button>
+          <button
+            class="screen-zone zone-bl"
+            type="button"
+            data-zone="火花"
+            data-url="{{ sparkle_url }}"
+            style="--zone-image: url('{{ url_for('level1_bgm3', filename='pic.png') }}');">
+            火花
+          </button>
+          <button
+            class="screen-zone zone-br"
+            type="button"
+            data-zone="one last kiss"
+            data-url="{{ one_last_kiss_url }}"
+            style="--zone-image: url('{{ url_for('level1_bgm4', filename='pic.png') }}');">
+            one last kiss
+          </button>
+        </div>
+      </section>
+
+      <p id="next-zone-status" class="next-zone-status" aria-live="polite">请选择屏幕区域</p>
+      <button id="next-level-button" class="next-level-button" type="button">下一关</button>
+    </main>
+
+    <script src="{{ url_for('level1_static', filename='js/next.js') }}"></script>
+  </body>
+</html>

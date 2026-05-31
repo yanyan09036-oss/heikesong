@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>小家的花园 · 找物</title>
+  <link rel="stylesheet" href="{{ url_for('level2_static', filename='style.css') }}?v=5">
+</head>
+<body>
+  <main class="page">
+    <!-- 顶部游戏栏 -->
+    <header class="top-bar" aria-label="游戏状态">
+      <button class="icon-btn restart-btn" id="backButton" type="button" aria-label="重新开始">重新开始</button>
+      <div class="level-plaque">关卡 2</div>
+      <div class="top-actions">
+        <a class="home-btn" href="/" aria-label="返回主项目首页">返回首页</a>
+      </div>
+    </header>
+
+    <!-- 主场景（深棕边框） -->
+    <section class="game-frame">
+      <div class="game-shell" aria-label="找物游戏区域">
+        <img
+          class="scene-base"
+          src="{{ url_for('level2_static', filename='scene_final.jpg') }}"
+          alt="找物游戏场景"
+        >
+        <div class="overlay-layer" id="overlayLayer"></div>
+      </div>
+    </section>
+
+    <!-- 物品栏（道具格） -->
+    <section class="inventory" aria-label="目标物品清单">
+      <span class="panel-tag">物品栏</span>
+      <ul class="target-list" id="targetList"></ul>
+    </section>
+  </main>
+
+  <!-- 开场故事对话 -->
+  <div class="story-overlay is-visible" id="storyOverlay" role="dialog" aria-modal="true" aria-labelledby="storyText">
+    <div class="story-card">
+      <div class="story-portrait" aria-hidden="true">🌼</div>
+      <p class="story-text" id="storyText"></p>
+      <button class="story-btn" id="storyButton" type="button">继续</button>
+    </div>
+  </div>
+
+  <!-- 小车跳转过渡动画 -->
+  <div class="car-transition" id="carTransition" aria-hidden="true">
+    <div class="car-transition-inner">
+      <div class="car-glow"></div>
+      <img class="car-transition-img" src="{{ url_for('level2_static', filename='car.png') }}" alt="">
+      <p class="car-transition-text">感谢你为 Peter 找到了小车，他想和你一起去兜风~</p>
+    </div>
+  </div>
+
+  <!-- 通关结束 -->
+  <div class="completion-overlay" id="completionOverlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="completionTitle">
+    <div class="completion-card">
+      <h2 id="completionTitle">🎉 通关结束</h2>
+      <p>恭喜，你帮 Peter 找齐了所有物品！</p>
+      <div class="completion-actions">
+        <button class="completion-button" id="completionButton" type="button">再玩一次</button>
+        <a class="completion-button completion-button--ghost" id="completionHomeButton" href="/">返回首页</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('level2_static', filename='audio.js') }}?v=5"></script>
+  <script src="{{ url_for('level2_static', filename='script.js') }}?v=5"></script>
+</body>
+</html>

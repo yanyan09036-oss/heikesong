@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>音游界面</title>
+    <link rel="stylesheet" href="{{ url_for('level1_static', filename='css/style.css') }}">
+  </head>
+  <body class="complete-page">
+    <a class="level1-home-link" href="/" aria-label="返回主项目首页">返回首页</a>
+    <main class="console-world" aria-label="游戏机音游界面">
+      <section id="console-device" class="console-device rhythm-device" aria-label="竖屏游戏机">
+        <img class="console-art" src="{{ url_for('level1_static', filename='images/console.png') }}" alt="游戏机">
+
+        <div class="phone-screen rhythm-screen">
+          <div class="rhythm-hud">
+            <span id="rhythm-score" class="rhythm-score">分数 0/8000</span>
+            <div class="rhythm-actions">
+              <button id="rhythm-restart" class="rhythm-tool-button" type="button">重新开始</button>
+              <button id="rhythm-pause" class="rhythm-tool-button" type="button">暂停</button>
+            </div>
+          </div>
+
+          <div id="rhythm-stage" class="rhythm-stage" aria-label="四轨音游区域">
+            <div class="lane"></div>
+            <div class="lane"></div>
+            <div class="lane"></div>
+            <div class="lane"></div>
+            <div class="hit-line" aria-hidden="true"></div>
+
+            <div id="play-guide" class="play-guide tutorial-hit is-hidden">
+              <strong id="guide-title">方块落在横线上时点击屏幕</strong>
+              <div class="guide-demo" aria-hidden="true">
+                <span class="guide-lane"></span>
+                <span class="guide-line"></span>
+                <span class="guide-note"></span>
+                <span class="guide-key"></span>
+                <span class="guide-miss-count">MISS 0/5</span>
+              </div>
+              <span id="guide-detail">点击页面继续</span>
+              <button id="rhythm-start" class="rhythm-start is-hidden" type="button">开始</button>
+            </div>
+
+            <div id="judgement" class="judgement" aria-live="polite">READY</div>
+            <span id="rhythm-combo" class="rhythm-combo">COMBO 0</span>
+            <div id="death-panel" class="death-panel" aria-live="polite">
+              <strong>死亡</strong>
+              <span>MISS 达到 5 次</span>
+              <button id="death-restart" type="button">重新开始</button>
+            </div>
+            <div id="clear-panel" class="clear-panel" aria-live="polite">
+              <strong>你已通关</strong>
+              <span id="clear-score">得分 0</span>
+              <span id="clear-combo">最高 COMBO 0</span>
+              <div class="clear-actions">
+                <button id="clear-continue" type="button">继续游戏</button>
+                <button id="clear-restart" type="button">重新游玩</button>
+                <button id="clear-home" type="button">返回首页</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <script>
+      window.RHYTHM_NEXT_URL = "{{ rhythm_next_url }}";
+      window.RHYTHM_BGM_URL = "{{ rhythm_bgm_url }}";
+      window.RHYTHM_BEATMAP_URL = "{{ rhythm_beatmap_url }}";
+      window.RHYTHM_SPEED_ACCEL = {{ rhythm_speed_accel|default(1) }};
+    </script>
+    <script src="{{ url_for('level1_static', filename='js/complete.js') }}"></script>
+  </body>
+</html>

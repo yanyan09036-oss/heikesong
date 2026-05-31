@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>找游戏机</title>
+    <link rel="stylesheet" href="{{ url_for('level1_static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <a class="level1-home-link" href="/" aria-label="返回主项目首页">返回首页</a>
+    <button class="level1-music-toggle" id="level1MusicToggle" type="button" aria-pressed="true">音乐开</button>
+    <main class="game-shell">
+      <div id="intro-tip" class="intro-tip" role="status" aria-live="polite">
+        网瘾犯了，请找到<span>游戏机</span>和<span>手柄</span>
+      </div>
+      <div class="sr-only" aria-live="polite">
+        <span id="mission-title">找到房间里的游戏机和手柄</span>
+        <span id="status-text">先把两个伙伴都找出来。</span>
+      </div>
+
+      <section class="scene-frame" aria-label="找东西游戏场景">
+        <img id="scene-image" class="scene-image" src="{{ pic1 }}" alt="像素风卧室场景">
+        <img id="scene-next-image" class="scene-image scene-next-image" src="{{ pic3 }}" alt="" aria-hidden="true">
+
+        <button
+          id="hidden-console"
+          class="hotspot"
+          type="button"
+          aria-label="游戏机"
+          title="游戏机">
+        </button>
+
+        <button
+          id="hidden-gamepad"
+          class="hotspot gamepad-hotspot"
+          type="button"
+          aria-label="手柄"
+          title="手柄">
+        </button>
+
+        <button id="moving-console" class="moving-item moving-console" type="button" aria-label="移动的游戏机">
+          <img src="{{ console }}" alt="">
+        </button>
+
+        <button id="moving-gamepad" class="moving-item moving-gamepad" type="button" aria-label="移动的手柄">
+          <img src="{{ gamepad }}" alt="">
+        </button>
+
+        <div id="found-pop" class="found-pop" aria-hidden="true">找到了！</div>
+      </section>
+    </main>
+
+    <script>
+      window.GAME_ASSETS = {
+        stageTwoBackground: "{{ pic3 }}",
+        completeUrl: "{{ url_for('level1_complete') }}",
+        killerBgm: "{{ killer_bgm }}",
+        pokemonBgm: "{{ pokemon_bgm }}"
+      };
+    </script>
+    <script src="{{ url_for('level1_static', filename='js/game.js') }}"></script>
+  </body>
+</html>
