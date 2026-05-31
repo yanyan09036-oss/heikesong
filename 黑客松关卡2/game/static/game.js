@@ -28,6 +28,23 @@
   const leaderboard = document.getElementById("leaderboard");
   const boardPreview = document.getElementById("board-preview");
 
+  function markMainLevelComplete() {
+    const key = "old-star-voyage-progress";
+    try {
+      const current = JSON.parse(localStorage.getItem(key) || "{}");
+      const completed = { ...(current.completed || {}) };
+      const unlocked = { ...(current.unlocked || {}) };
+      completed["2"] = true;
+      unlocked["1"] = true;
+      unlocked["2"] = true;
+      unlocked["3"] = true;
+      const highestUnlockedLevel = Math.max(Number(current.highestUnlockedLevel) || 1, 3);
+      localStorage.setItem(key, JSON.stringify({ completed, unlocked, highestUnlockedLevel }));
+    } catch (error) {
+      void error;
+    }
+  }
+
   // ===== 画布尺寸 =====
   let W = 0, H = 0, DPR = 1;
   function resize() {
@@ -766,6 +783,9 @@
 
   function endGame(isWin, reason) {
     state.running = false;
+    if (isWin) {
+      markMainLevelComplete();
+    }
     // 结束：停止行驶音，播放结束音
     if (window.audioManager) {
       audioManager.stopSound("小车驾驶");

@@ -7,6 +7,7 @@
   const page = document.body;
   const musicToggle = document.getElementById("level1MusicToggle");
 
+  markMainLevelComplete();
   updateMusicToggle();
 
   window.setTimeout(() => {
@@ -73,6 +74,22 @@
     window.setTimeout(() => {
       window.location.href = url;
     }, 420);
+  }
+
+  function markMainLevelComplete() {
+    const key = "old-star-voyage-progress";
+    try {
+      const current = JSON.parse(localStorage.getItem(key) || "{}");
+      const completed = { ...(current.completed || {}) };
+      const unlocked = { ...(current.unlocked || {}) };
+      completed["1"] = true;
+      unlocked["1"] = true;
+      unlocked["2"] = true;
+      const highestUnlockedLevel = Math.max(Number(current.highestUnlockedLevel) || 1, 2);
+      localStorage.setItem(key, JSON.stringify({ completed, unlocked, highestUnlockedLevel }));
+    } catch (error) {
+      void error;
+    }
   }
 
   function isGlobalMuted() {

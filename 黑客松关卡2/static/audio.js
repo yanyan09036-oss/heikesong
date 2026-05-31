@@ -6,7 +6,7 @@
  *   audioManager.playOnce("完成通关");    // 整个生命周期只播放一次
  *   audioManager.unlock();                 // 首次用户手势后解锁自动播放
  *
- * 所有音效文件位于主项目后端 /level2-voice/<名称>.wav
+ * 音效文件位于主项目后端 /level2-voice/<名称>.<扩展名>
  */
 window.audioManager = (function () {
   "use strict";
@@ -28,7 +28,7 @@ window.audioManager = (function () {
   } catch (e) { /* 忽略 */ }
 
   function srcFor(name) {
-    return BASE + encodeURIComponent(name) + ".wav";
+    return BASE + encodeURIComponent(name) + ".mp3";
   }
 
   function makeAudio(name, loop) {

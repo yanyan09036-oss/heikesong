@@ -310,9 +310,12 @@ const AudioManager = {
 
   init(config) {
     this.config = config || { bgm: {}, sfx: {} };
-    this.globalMuted = localStorage.getItem("globalMuted") === "true";
-    this.level3BgmMuted = localStorage.getItem("level3BgmMuted") === "true";
-    this.sfxMuted = localStorage.getItem("sfxMuted") === "true";
+    this.globalMuted = false;
+    this.level3BgmMuted = false;
+    this.sfxMuted = false;
+    localStorage.setItem("globalMuted", "false");
+    localStorage.setItem("level3BgmMuted", "false");
+    localStorage.setItem("sfxMuted", "false");
 
     Object.entries(this.config.bgm || {}).forEach(([name, src]) => {
       if (!src) {
